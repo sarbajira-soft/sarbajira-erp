@@ -246,18 +246,23 @@
  "sequence_id": 1.0,
  "shortcuts": [
   {
-   "label": "Item",
-   "link_to": "Item",
+   "label": "Purchase Receipt",
+   "link_to": "Purchase Receipt",
    "type": "DocType"
   },
   {
-   "label": "Customer",
-   "link_to": "Customer",
+   "label": "Sales Order",
+   "link_to": "Sales Order",
    "type": "DocType"
   },
   {
-   "label": "Supplier",
-   "link_to": "Supplier",
+   "label": "Pick List",
+   "link_to": "Pick List",
+   "type": "DocType"
+  },
+  {
+   "label": "Delivery Note",
+   "link_to": "Delivery Note",
    "type": "DocType"
   },
   {
@@ -266,9 +271,9 @@
    "type": "DocType"
   },
   {
-   "label": "Leaderboard",
-   "link_to": "leaderboard",
-   "type": "Page"
+   "label": "Stock Balance",
+   "link_to": "Stock Balance",
+   "type": "Report"
   }
  ],
  "title": "Home"

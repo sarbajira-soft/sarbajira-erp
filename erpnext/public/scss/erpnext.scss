@@ -1,3 +1,115 @@
+/* ── Sarbajira WMS — black → blue ── */
+
+/* Loading splash screen */
+body > .centered.splash {
+	background-color: #ffffff;
+}
+body > .centered.splash img {
+	max-width: 140px !important;
+	max-height: 140px !important;
+}
+
+:root {
+	--primary:              #1a70b8;
+	--primary-dark:         #075083;
+	--sidebar-select-color: #e8f2fb;
+	--navbar-bg:            #1a70b8;
+
+	/* white breadcrumb arrow (overrides dark stroke in Frappe default) */
+	--right-arrow-svg: url("data: image/svg+xml;utf8, <svg width='6' height='8' viewBox='0 0 6 8' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M1.25 7.5L4.75 4L1.25 0.5' stroke='white' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+	--left-arrow-svg:  url("data: image/svg+xml;utf8, <svg width='6' height='8' viewBox='0 0 6 8' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M4.75 7.5L1.25 4L4.75 0.5' stroke='white' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+
+/* ── Buttons ── */
+.btn-primary {
+	background-color: #1a70b8 !important;
+	border-color:     #1a70b8 !important;
+	color:            #ffffff !important;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+	background-color: #075083 !important;
+	border-color:     #075083 !important;
+}
+
+/* ── Navbar background ── */
+.navbar {
+	background-color: #1a70b8 !important;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ── Logo: white pill container so blue logo is visible on blue navbar ── */
+.navbar .navbar-brand,
+.navbar-home {
+	background-color: #ffffff;
+	border-radius: 6px;
+	padding: 4px 10px;
+}
+.navbar .navbar-brand img,
+.navbar .app-logo {
+	max-height: 28px;
+	filter: none;
+	display: block;
+}
+
+/* ── Navbar text + icons → white (excludes dropdown menus) ── */
+.navbar .nav-link:not(.dropdown-item),
+.navbar .btn-reset:not(.dropdown-item),
+#navbar-breadcrumbs a,
+#navbar-breadcrumbs li a {
+	color: #ffffff !important;
+}
+
+/* ── Dropdown menus that open from navbar → black text on white ── */
+.navbar .dropdown-menu .dropdown-item,
+.navbar .dropdown-menu .dropdown-item:hover,
+.navbar .dropdown-menu a {
+	color: var(--text-color) !important;
+}
+.navbar .dropdown-menu svg,
+.navbar .dropdown-menu .icon {
+	stroke: var(--text-color) !important;
+	color: var(--text-color) !important;
+}
+
+/* disabled breadcrumb (current page) — slightly dimmed white */
+#navbar-breadcrumbs li.disabled a {
+	color: rgba(255, 255, 255, 0.7) !important;
+	pointer-events: none;
+}
+
+/* ── Navbar SVG icons → white ── */
+.navbar svg,
+.navbar .es-icon,
+.navbar .icon {
+	stroke: #ffffff !important;
+	color:  #ffffff !important;
+}
+
+/* ── Vertical separator bar → white ── */
+.navbar .vertical-bar {
+	border-right-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* ── Search bar inside navbar ── */
+.navbar .search-bar input,
+.navbar .search-bar input::placeholder {
+	color: rgba(255, 255, 255, 0.85) !important;
+	background-color: rgba(255, 255, 255, 0.15) !important;
+	border-color: rgba(255, 255, 255, 0.3) !important;
+}
+.navbar .search-bar svg {
+	stroke: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* ── Sidebar active / hover ── */
+.sidebar-item.selected > .item-anchor,
+.sidebar-item:hover > .item-anchor {
+	background-color: var(--sidebar-select-color);
+	border-left: 3px solid #1a70b8;
+}
+/* ── end Sarbajira theme ── */
+
 .erpnext-footer {
 	margin: 11px auto;
 	text-align: center;

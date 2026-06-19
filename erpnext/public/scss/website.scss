@@ -1,5 +1,27 @@
 @import "./order-page";
 
+/* ── Sarbajira WMS — black → blue, keep white design ── */
+.btn-primary,
+.btn-login,
+.for-login .page-card button[type="submit"] {
+	background-color: #1a70b8 !important;
+	border-color: #1a70b8 !important;
+	color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-login:hover,
+.for-login .page-card button[type="submit"]:hover {
+	background-color: #075083 !important;
+	border-color: #075083 !important;
+}
+
+.for-login .page-card a,
+.sign-up-message a {
+	color: #1a70b8;
+}
+/* ── end Sarbajira theme ── */
+
 .filter-options {
 	max-height: 300px;
 	overflow: auto;

@@ -1,20 +1,20 @@
 app_name = "erpnext"
-app_title = "ERPNext"
-app_publisher = "Frappe Technologies Pvt. Ltd."
-app_description = """ERP made simple"""
-app_icon = "fa fa-th"
-app_color = "#e74c3c"
+app_title = "Sarbajira WMS"
+app_publisher = "Sarbajira"
+app_description = """Warehouse Management System"""
+app_icon = "fa fa-warehouse"
+app_color = "#1a70b8"
 app_email = "hello@frappe.io"
 app_license = "GNU General Public License (v3)"
 source_link = "https://github.com/frappe/erpnext"
-app_logo_url = "/assets/erpnext/images/erpnext-logo.svg"
+app_logo_url = "/assets/erpnext/images/sarbajira-logo.png"
 
 
 add_to_apps_screen = [
 	{
 		"name": "erpnext",
-		"logo": "/assets/erpnext/images/erpnext-logo-blue.png",
-		"title": "ERPNext",
+		"logo": "/assets/erpnext/images/sarbajira-logo.png",
+		"title": "Sarbajira WMS",
 		"route": "/app/home",
 		"has_permission": "erpnext.check_app_permission",
 	}
@@ -474,7 +474,7 @@ scheduler_events = {
 	],
 }
 
-email_brand_image = "assets/erpnext/images/erpnext-logo.jpg"
+email_brand_image = "assets/erpnext/images/sarbajira-logo.png"
 
 default_mail_footer = """
 	<span>
