@@ -83,7 +83,10 @@ frappe.ui.form.on("Warehouse", {
 			});
 		}
 
-		frm.toggle_enable(["is_group", "company"], false);
+		// is_group: editable only when creating a new warehouse
+		// (existing warehouses use Convert to Group / Convert to Ledger buttons)
+		frm.toggle_enable("is_group", frm.is_new());
+		frm.toggle_enable("company", false);
 	},
 });
 

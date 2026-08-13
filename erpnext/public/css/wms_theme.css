@@ -1,0 +1,3306 @@
+/* =====================================================
+   SARBAJIRA WMS — Modern UI Theme  v5
+   Brand blue: #065084
+   See docs/WMS_UI_DESIGN_GUIDE.md for design tokens
+===================================================== */
+
+/* ── FULL WIDTH ──────────────────────────────────── */
+/*
+  page-body IS a Bootstrap .container itself:
+    <div class="container page-body">
+  page-head wraps content in a .container too:
+    <div class="page-head"><div class="container">
+  Both must be stretched edge-to-edge.
+*/
+.page-body,
+.container.page-body,
+.page-head > .container,
+.page-head .container,
+.page-body .container,
+.layout-main-section-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+}
+
+/* Workspace-specific padding override */
+[data-page-route="Workspaces"] .layout-main-section {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+body.full-width .container {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* ── GLOBAL BASE ─────────────────────────────────── */
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+    background-color: #f4f5f8 !important;
+}
+
+/* ── SETUP WIZARD ────────────────────────────────── */
+
+/* Full white page — no gray strip at the bottom */
+body:has(.slides-wrapper) {
+    background: #ffffff !important;
+    min-height: 100vh !important;
+}
+
+/* Center the whole wizard vertically */
+body:has(.slides-wrapper) .page-body,
+body:has(.slides-wrapper) .page-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    min-height: 100vh !important;
+    padding-top: 0 !important;
+}
+
+/* Progress dots — brand blue */
+.slides-progress .slide-step.active {
+    border-color: #065084 !important;
+}
+.slides-progress .slide-step.active .slide-step-indicator {
+    background-color: #065084 !important;
+}
+.slides-progress .slide-step.step-success {
+    background-color: #065084 !important;
+    border-color: #065084 !important;
+}
+
+/* Wizard card */
+.slides-wrapper {
+    max-width: 540px !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 40px rgba(6, 80, 132, 0.1) !important;
+    padding: 40px !important;
+}
+
+/* Title */
+.slides-wrapper h1.slide-title {
+    font-size: 1.6rem !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    text-align: center !important;
+}
+
+/* Field labels inside wizard */
+.slides-wrapper .control-label {
+    font-size: 0.72rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    color: #6b7280 !important;
+}
+
+/* Inputs inside wizard */
+.slides-wrapper input.form-control,
+.slides-wrapper select.form-control {
+    border: 1.5px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    font-size: 0.9rem !important;
+    padding: 8px 12px !important;
+    height: 38px !important;
+    color: #111827 !important;
+}
+
+.slides-wrapper input.form-control:focus,
+.slides-wrapper select.form-control:focus {
+    border-color: #065084 !important;
+    box-shadow: 0 0 0 3px rgba(6, 80, 132, 0.1) !important;
+    outline: none !important;
+}
+
+/* Next / primary button */
+.slides-wrapper .slide-footer .btn-primary {
+    background: #065084 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    padding: 8px 24px !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.slides-wrapper .slide-footer .btn-primary:hover {
+    background: #044068 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 16px rgba(6, 80, 132, 0.25) !important;
+}
+
+/* ── NAVBAR ──────────────────────────────────────── */
+.navbar {
+    background: linear-gradient(135deg, #021d31 0%, #044068 60%, #065084 100%) !important;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.18) !important;
+    border-bottom: none !important;
+    padding: 0 !important;
+}
+
+/* Navbar container — stretch edge-to-edge */
+.navbar > .container,
+.navbar .container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+}
+
+/* Logo — white pill badge so the JPG sits cleanly on the dark navbar */
+.navbar .navbar-brand,
+.navbar .navbar-brand.navbar-home,
+.navbar .navbar-home {
+    margin-left: 1.5em !important;
+    padding: 4px 10px !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15) !important;
+}
+
+.navbar .navbar-brand .app-logo,
+.navbar .navbar-home img,
+.navbar .navbar-brand img {
+    max-height: 32px !important;
+    width: auto !important;
+    display: block !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+.navbar .navbar-brand::after {
+    content: 'Sarbajira WMS' !important;
+    color: #065084 !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
+}
+
+.navbar .search-bar .global-search-input,
+.navbar input[type="search"] {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+}
+
+.navbar .search-bar .global-search-input::placeholder,
+.navbar input[type="search"]::placeholder {
+    color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.navbar .nav-link,
+.navbar-nav .nav-link,
+.navbar .navbar-nav > li > a {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.navbar .navbar-nav > li > a:hover {
+    color: #ffffff !important;
+}
+
+/* ── SIDEBAR — Modern card, full height ──────────── */
+
+.desk-sidebar {
+    background: #ffffff !important;
+    border-radius: 14px !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: 0 2px 12px rgba(6, 80, 132, 0.07) !important;
+    padding: 6px 6px 10px !important;
+    margin-top: 8px !important;
+    /*
+      Measured in a real browser (devtools getBoundingClientRect):
+        navbar 48px + page-head 60px + page-head border-bottom 1px
+        + page-head's own margin-bottom 5px + our margin-top 8px = 122px
+      of chrome above the card. #wms-bc-inline (the breadcrumb) sits inside
+      the existing 60px page-head box and adds nothing extra.
+      Frappe's base .desk-sidebar rule also sets margin-bottom: var(--margin-2xl)
+      (40px) which we override to 0 below — otherwise a 40px gap is left
+      between the card and the viewport bottom even though height math is right.
+    */
+    height: calc(100vh - var(--navbar-height, 48px) - var(--page-head-height, 60px) - 14px) !important;
+    margin-bottom: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Section labels */
+.standard-sidebar-label {
+    color: #065084 !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    padding: 8px 10px 3px !important;
+    opacity: 0.65 !important;
+}
+
+/* Item spacing */
+.sidebar-item-container {
+    padding: 0 !important;
+}
+
+/* Item pill */
+.standard-sidebar-item {
+    border-radius: 6px !important;
+    padding: 5px 10px !important;
+    gap: 8px !important;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.sidebar-item-label {
+    font-size: 0.84rem !important;
+    font-weight: 500 !important;
+}
+
+/* Hover state */
+.standard-sidebar-item:hover {
+    background: #f0f7ff !important;
+    color: #065084 !important;
+}
+
+.standard-sidebar-item:hover .sidebar-item-label {
+    color: #065084 !important;
+}
+
+.standard-sidebar-item:hover .sidebar-item-icon svg {
+    stroke: #065084 !important;
+    color: #065084 !important;
+}
+
+/* Active / selected state — solid blue pill */
+.standard-sidebar-item.selected {
+    background: #065084 !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(6, 80, 132, 0.28) !important;
+}
+
+.standard-sidebar-item.selected .sidebar-item-label {
+    color: #ffffff !important;
+}
+
+.standard-sidebar-item.selected .sidebar-item-icon,
+.standard-sidebar-item.selected .sidebar-item-icon svg,
+.standard-sidebar-item.selected .sidebar-item-icon svg *,
+.standard-sidebar-item.selected svg,
+.standard-sidebar-item.selected svg * {
+    stroke: #ffffff !important;
+    color: #ffffff !important;
+    fill: currentColor !important;
+}
+
+/* Child / nested items — extra left indent */
+.sidebar-item-container .sidebar-item-container .standard-sidebar-item {
+    padding-left: 28px !important;
+    font-size: 0.82rem !important;
+}
+
+/* ── BREADCRUMBS — inline above page title ───────── */
+
+/* Hide original crumbs from the navbar */
+#navbar-breadcrumbs {
+    display: none !important;
+}
+
+/* Breadcrumb injected inside .flex, before h3 — replaces the h3 on the same line */
+
+/* Hide the now-redundant h3 title text */
+#wms-bc-inline + h3.title-text {
+    display: none !important;
+}
+
+#wms-bc-inline {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    flex-shrink: 0;
+    margin-right: 8px;
+}
+
+/* Make the items container flex so separators get proper spacing */
+#wms-bc-inline .wms-bc-items {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+
+/* Home icon link */
+#wms-bc-inline .wms-bc-home {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #9ca3af;
+    font-size: 0.875rem;
+    text-decoration: none !important;
+    transition: color 0.15s ease;
+    white-space: nowrap;
+}
+
+#wms-bc-inline .wms-bc-home:hover {
+    color: #065084;
+}
+
+/* Separators */
+#wms-bc-inline .wms-bc-sep {
+    color: #d1d5db;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+
+/* All items — consistent size */
+#wms-bc-inline .wms-bc-item a {
+    font-size: 0.875rem;
+    color: #9ca3af;
+    text-decoration: none !important;
+    transition: color 0.15s ease;
+    white-space: nowrap;
+}
+
+#wms-bc-inline .wms-bc-item a:hover {
+    color: #065084;
+}
+
+/* Last item — same size, just darker and bolder to mark current page */
+#wms-bc-inline .wms-bc-item:last-child a {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #111827;
+    pointer-events: none;
+}
+
+/* ── Logo — no click redirect ────────────────────── */
+.navbar .navbar-brand.navbar-home,
+.navbar .navbar-home {
+    cursor: default !important;
+    pointer-events: none !important;
+}
+
+/* ── WORKSPACE CANVAS ────────────────────────────── */
+[data-page-route="Workspaces"] .layout-main-section {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 8px 20px !important;
+}
+
+.page-head {
+    background: #f4f5f8 !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+.page-title .title-text {
+    font-weight: 700 !important;
+    color: #111827 !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   ONBOARDING WIDGET — HORIZONTAL CAROUSEL
+═══════════════════════════════════════════════════ */
+
+/* Hide the onboarding instructions banner everywhere */
+.widget.onboarding-widget-box,
+.onboarding-widget-box {
+    display: none !important;
+}
+
+/* Outer card */
+.widget.onboarding-widget-box,
+.onboarding-widget-box {
+    background: linear-gradient(135deg, #1a90d4 0%, #065084 100%) !important;
+    background-color: #065084 !important;
+    border: none !important;
+    border-radius: 18px !important;
+    padding: 24px 28px !important;
+    box-shadow: 0 12px 40px rgba(6, 80, 132, 0.22) !important;
+    margin-bottom: 24px !important;
+}
+
+/* Stack body: carousel block on top, preview below */
+.onboarding-widget-box .widget-body {
+    flex-direction: column !important;
+    gap: 0 !important;
+}
+
+/* Header */
+.onboarding-widget-box .widget-head .widget-label .widget-title {
+    color: #ffffff !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+}
+
+.onboarding-widget-box .widget-head .widget-subtitle {
+    color: rgba(255, 255, 255, 0.82) !important;
+    font-size: 0.875rem !important;
+}
+
+.onboarding-widget-box .widget-control,
+.onboarding-widget-box .widget-control svg,
+.onboarding-widget-box .widget-control .icon {
+    color: rgba(255, 255, 255, 0.65) !important;
+    stroke: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* Dismiss / secondary btn */
+.onboarding-widget-box .btn-default,
+.onboarding-widget-box .btn-secondary {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 8px !important;
+}
+
+/* ── Progress bar ─────────────────────────────────  */
+.wms-ob-progress {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.wms-ob-progress-fill {
+    height: 100%;
+    background: #ffffff;
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+/* ── Sliding track + step cards ───────────────────  */
+
+/* Clip window — only shows one card at a time */
+.onboarding-widget-box .onboarding-steps-wrapper {
+    overflow: hidden !important;
+    width: 100% !important;
+    min-width: unset !important;
+}
+
+/* The flex row that slides left/right */
+.wms-ob-track {
+    display: flex;
+    flex-direction: row;
+    transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+}
+
+/* Each step = one full-width card in the track */
+.onboarding-widget-box .onboarding-steps-wrapper .onboarding-step {
+    display: flex !important;            /* always in DOM, track moves */
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-radius: 14px !important;
+    padding: 20px 24px !important;
+    margin-bottom: 0 !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    gap: 16px !important;
+}
+
+/* Step number badge injected by JS */
+.wms-ob-step-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* Step title text */
+.onboarding-widget-box .onboarding-step .step-text {
+    color: #ffffff !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+}
+
+.onboarding-widget-box .onboarding-step span {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Completed step — muted */
+.onboarding-widget-box .onboarding-step.complete .step-text {
+    color: rgba(255, 255, 255, 0.5) !important;
+    text-decoration: line-through !important;
+}
+
+.onboarding-widget-box .onboarding-step.complete .wms-ob-step-num {
+    background: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Skip link */
+.onboarding-widget-box .step-skip {
+    color: rgba(255, 255, 255, 0.55) !important;
+    font-size: 0.75rem !important;
+    margin-left: auto !important;
+}
+
+/* ── Nav bar: ← dots  1/3  → ─────────────────────  */
+.wms-ob-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    gap: 12px;
+}
+
+.wms-ob-nav-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.wms-ob-nav-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(1.1);
+}
+
+.wms-ob-nav-btn:disabled {
+    opacity: 0.28;
+    cursor: default;
+}
+
+.wms-ob-dots {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+
+.wms-ob-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s ease, width 0.25s ease, border-radius 0.25s ease;
+}
+
+.wms-ob-dot.active {
+    background: #ffffff;
+    width: 22px;
+    border-radius: 4px;
+}
+
+.wms-ob-dot.done {
+    background: rgba(255, 255, 255, 0.72);
+}
+
+/* Counter e.g. "2 / 3" */
+.wms-ob-counter {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.78rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* ── Step preview panel (description + action btn) ─ */
+.onboarding-widget-box .onboarding-step-preview {
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-top: 18px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+    margin-top: 6px !important;
+}
+
+.onboarding-widget-box .onboarding-step-preview h1,
+.onboarding-widget-box .onboarding-step-preview h2,
+.onboarding-widget-box .onboarding-step-preview h3 {
+    color: #ffffff !important;
+}
+
+.onboarding-widget-box .onboarding-step-body,
+.onboarding-widget-box .onboarding-step-body p,
+.onboarding-widget-box .onboarding-step-body a {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* CTA button — white bg, blue text */
+.onboarding-widget-box .onboarding-step-footer .btn,
+.onboarding-widget-box .btn-primary {
+    background: #ffffff !important;
+    color: #065084 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    padding: 8px 22px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.onboarding-widget-box .btn-primary:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   SHORTCUTS WIDGET
+═══════════════════════════════════════════════════ */
+.widget.shortcut-widget-box,
+.shortcut-widget-box {
+    border-radius: 12px !important;
+    border: 1px solid #e5e7eb !important;
+    background: #ffffff !important;
+    padding: 12px 16px !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+}
+
+.shortcut-widget-box:hover {
+    border-color: #065084 !important;
+    box-shadow: 0 6px 20px rgba(6, 80, 132, 0.15) !important;
+    transform: translateY(-2px) !important;
+}
+
+.shortcut-widget-box .widget-title {
+    color: #374151 !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+}
+
+.shortcut-widget-box:hover .widget-title {
+    color: #065084 !important;
+}
+
+.shortcut-widget-box .indicator-pill {
+    background: #b0d4ea !important;
+    color: #044068 !important;
+    font-weight: 600 !important;
+    border-radius: 20px !important;
+    font-size: 11px !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   LINKS WIDGET — Reports & Masters cards
+═══════════════════════════════════════════════════ */
+.widget.links-widget-box,
+.links-widget-box {
+    border-radius: 14px !important;
+    border: 1px solid #e5e7eb !important;
+    background: #ffffff !important;
+    padding: 16px 18px !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05) !important;
+    transition: box-shadow 0.2s ease !important;
+}
+
+.links-widget-box:hover {
+    box-shadow: 0 6px 24px rgba(6, 80, 132, 0.1) !important;
+}
+
+.links-widget-box .widget-head .widget-label .widget-title {
+    color: #111827 !important;
+    font-size: 0.875rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em !important;
+}
+
+.links-widget-box .link-item {
+    border-radius: 7px !important;
+    padding: 6px 10px !important;
+    margin-left: -10px !important;
+    color: #374151 !important;
+    font-size: 0.845rem !important;
+    transition: background 0.15s ease, color 0.15s ease, padding-left 0.15s ease !important;
+}
+
+.links-widget-box .link-item:hover {
+    background: #deeef7 !important;
+    color: #065084 !important;
+    padding-left: 14px !important;
+}
+
+.links-widget-box .link-item:first-child {
+    margin-top: 10px !important;
+}
+
+/* ── Widget group section headers ─────────────────  */
+.widget-group-title {
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    color: #9ca3af !important;
+    margin-bottom: 14px !important;
+}
+
+/* ── Number card widget ───────────────────────────  */
+.widget.number-widget-box,
+.number-widget-box {
+    border-radius: 14px !important;
+    border: 1px solid #e5e7eb !important;
+    background: #ffffff !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.number-widget-box:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(6, 80, 132, 0.1) !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   PHASE 3 — FORM VIEW
+   Applies to every document form (PO, GRN, Invoice…)
+═══════════════════════════════════════════════════ */
+
+/* ── Main form card ───────────────────────────────  */
+.std-form-layout > .form-layout > .form-page {
+    border-radius: 14px !important;
+    border: 1px solid #e5e7eb !important;
+    background: #ffffff !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05) !important;
+    overflow: visible !important;
+}
+
+/* ── Section headers ──────────────────────────────  */
+.form-section .section-head {
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+    color: #9ca3af !important;
+    padding: 10px 18px 6px !important;
+    background: transparent !important;
+}
+
+.form-section.card-section {
+    border-bottom: 1px solid #f3f4f6 !important;
+}
+
+.form-section.card-section:last-child {
+    border-bottom: none !important;
+}
+
+/* ── Field labels ─────────────────────────────────  */
+.control-label {
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    color: #9ca3af !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    margin-bottom: 5px !important;
+}
+
+/* Generic grid heading (dialogs, inline grids not wrapped in .form-grid) */
+.grid-heading-row {
+    background: #065084 !important;
+    border-bottom: 2px solid #043d65 !important;
+}
+
+.grid-heading-row .col,
+.grid-heading-row .col .static-area,
+.grid-heading-row .col span {
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+}
+
+/* ── Input fields ─────────────────────────────────  */
+
+/* Tighten the wrapper — remove Frappe's min-height */
+.frappe-control .control-input-wrapper,
+.frappe-control .control-input {
+    min-height: unset !important;
+}
+
+/* Input and select: compact fixed height */
+.frappe-control input:not([type="checkbox"]):not([type="radio"]),
+.frappe-control select {
+    border: 1.5px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    font-size: 0.845rem !important;
+    color: #111827 !important;
+    background: #ffffff !important;
+    padding: 5px 10px !important;
+    height: 32px !important;
+    min-height: unset !important;
+    line-height: 1.4 !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+/* form-control without fixed height — let the element type control it */
+.frappe-control .form-control {
+    border: 1.5px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    font-size: 0.845rem !important;
+    color: #111827 !important;
+    background: #ffffff !important;
+    padding: 5px 10px !important;
+    min-height: unset !important;
+    line-height: 1.4 !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+/* Textarea: auto height */
+.frappe-control textarea,
+.frappe-control textarea.form-control {
+    height: auto !important;
+    min-height: 70px !important;
+    padding: 8px 10px !important;
+}
+
+.frappe-control .form-control:focus,
+.frappe-control input:focus,
+.frappe-control select:focus,
+.frappe-control textarea:focus {
+    border-color: #065084 !important;
+    box-shadow: 0 0 0 3px rgba(6, 80, 132, 0.1) !important;
+    outline: none !important;
+}
+
+/* Read-only / disabled inputs */
+.frappe-control .form-control[readonly],
+.frappe-control .form-control:disabled {
+    background: #f8fafc !important;
+    color: #6b7280 !important;
+    border-color: #e2e8f0 !important;
+}
+
+/* like-disabled-input: style only, never force display (Frappe controls show/hide) */
+.frappe-control .like-disabled-input {
+    background: #f8fafc !important;
+    color: #6b7280 !important;
+    border: 1.5px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    font-size: 0.845rem !important;
+    padding: 5px 10px !important;
+    min-height: unset !important;
+    line-height: 1.4 !important;
+}
+
+/* Link field icon */
+.frappe-control .link-btn {
+    color: #065084 !important;
+}
+
+/* ── Form tabs ────────────────────────────────────  */
+.form-tabs-list {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    border-radius: 14px 14px 0 0 !important;
+    padding-left: 8px !important;
+}
+
+.form-tabs .nav-item .nav-link {
+    color: #6b7280 !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    padding: 11px 4px !important;
+    margin: 0 14px !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    transition: color 0.15s ease, border-color 0.15s ease !important;
+}
+
+.form-tabs .nav-item .nav-link:hover {
+    color: #065084 !important;
+}
+
+.form-tabs .nav-item .nav-link.active {
+    color: #065084 !important;
+    font-weight: 700 !important;
+    border-bottom-color: #065084 !important;
+    background: transparent !important;
+}
+
+/* ── Child table (items grid) ─────────────────────  */
+.form-grid {
+    border: 1px solid #e5e7eb !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+
+.form-grid .grid-heading-row {
+    background: #065084 !important;
+    border-bottom: 2px solid #043d65 !important;
+    border-radius: 0 !important;
+}
+
+.form-grid .grid-heading-row .col,
+.form-grid .grid-heading-row .col .static-area,
+.form-grid .grid-heading-row .col span {
+    color: #ffffff !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+}
+
+.form-grid .grid-heading-row .col {
+    padding: 9px 10px !important;
+}
+
+/* grid-body > rows > grid-row  — all depths */
+.form-grid .grid-body .rows .grid-row,
+.form-grid .grid-body .grid-row,
+.form-grid .grid-row {
+    border-bottom: 1px solid #f3f4f6 !important;
+}
+
+/* hover background intentionally removed from sub-tables */
+
+.form-grid .grid-body .rows .grid-row:last-child,
+.form-grid .grid-body .grid-row:last-child,
+.form-grid .grid-row:last-child {
+    border-bottom: none !important;
+}
+
+.form-grid .grid-row .col {
+    font-size: 0.85rem !important;
+    color: #374151 !important;
+    padding: 8px 10px !important;
+}
+
+/* Add Row button */
+.form-grid .grid-footer .btn-xs {
+    color: #065084 !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    border: 1px dashed #b0d4ea !important;
+    border-radius: 7px !important;
+    background: transparent !important;
+    padding: 5px 14px !important;
+    transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+
+.form-grid .grid-footer .btn-xs:hover {
+    background: #deeef7 !important;
+    border-color: #065084 !important;
+}
+
+/* ── Save / Submit / Amend buttons ────────────────  */
+/* Primary = Save / Submit */
+.page-actions .btn-primary,
+.form-inner-toolbar .btn-primary {
+    background: #065084 !important;
+    border-color: #065084 !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 0.845rem !important;
+    padding: 6px 16px !important;
+    box-shadow: 0 2px 6px rgba(6, 80, 132, 0.25) !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.page-actions .btn-primary:hover,
+.form-inner-toolbar .btn-primary:hover {
+    background: #044068 !important;
+    border-color: #044068 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(6, 80, 132, 0.3) !important;
+}
+
+/* Secondary = Cancel / Amend / Discard */
+.page-actions .btn-default,
+.page-actions .btn-secondary,
+.form-inner-toolbar .btn-default {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    color: #374151 !important;
+    border-radius: 8px !important;
+    font-size: 0.845rem !important;
+    padding: 6px 14px !important;
+    transition: border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.page-actions .btn-default:hover,
+.form-inner-toolbar .btn-default:hover {
+    border-color: #065084 !important;
+    color: #065084 !important;
+}
+
+/* Danger button (Cancel doc) */
+.page-actions .btn-danger {
+    background: #fee2e2 !important;
+    border-color: #fca5a5 !important;
+    color: #991b1b !important;
+    border-radius: 8px !important;
+    font-size: 0.845rem !important;
+    transition: background 0.15s ease !important;
+}
+
+.page-actions .btn-danger:hover {
+    background: #fecaca !important;
+}
+
+/* ── Form sidebar (right panel) ───────────────────  */
+.layout-side-section {
+    padding-right: 16px !important;
+}
+
+.layout-side-section .sidebar-label {
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    color: #9ca3af !important;
+    margin-bottom: 8px !important;
+}
+
+/* Linked document count badge */
+.document-link-badge .count,
+.report-link-badge .count {
+    background: #deeef7 !important;
+    color: #065084 !important;
+    font-weight: 700 !important;
+    border-radius: 20px !important;
+    font-size: 0.72rem !important;
+    padding: 1px 8px !important;
+}
+
+/* "Make" / "Create" buttons in sidebar */
+.document-link .btn-new-doc,
+.report-link .btn-new-doc {
+    color: #065084 !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+}
+
+/* Linked document title */
+.form-links .form-link-title {
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    color: #374151 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    margin-top: 16px !important;
+    margin-bottom: 8px !important;
+}
+
+/* ── Timeline / activity feed ─────────────────────  */
+.timeline-item {
+    border-left: 2px solid #e5e7eb !important;
+    padding-left: 14px !important;
+    margin-bottom: 14px !important;
+}
+
+.timeline-item .timeline-content {
+    background: #f9fafb !important;
+    border: 1px solid #f3f4f6 !important;
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+    font-size: 0.845rem !important;
+    color: #374151 !important;
+}
+
+.timeline-item .timeline-badge {
+    background: #deeef7 !important;
+    border: 2px solid #ffffff !important;
+}
+
+/* Comment activity */
+.timeline-item.comment-activity .timeline-content {
+    background: #f0f7ff !important;
+    border-color: #b0d4ea !important;
+}
+
+/* ── Progress / status bar (top of form) ──────────  */
+.progress-area .progress {
+    height: 6px !important;
+    border-radius: 3px !important;
+    background: #f3f4f6 !important;
+}
+
+.progress-area .progress-bar {
+    background: #065084 !important;
+    border-radius: 3px !important;
+}
+
+.progress-area .progress-message {
+    font-size: 0.78rem !important;
+    color: #6b7280 !important;
+}
+
+/* ── Attachments section ──────────────────────────  */
+.form-sidebar .attached-file {
+    font-size: 0.82rem !important;
+    color: #374151 !important;
+}
+
+.form-sidebar .attached-file a {
+    color: #065084 !important;
+    text-decoration: none !important;
+}
+
+.form-sidebar .attached-file a:hover {
+    text-decoration: underline !important;
+}
+
+/* ── Comment box ──────────────────────────────────  */
+.comment-box .comment-input-header {
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    color: #374151 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+}
+
+.comment-box .ql-editor {
+    border-radius: 8px !important;
+    border: 1px solid #e5e7eb !important;
+    font-size: 0.875rem !important;
+}
+
+.comment-box .ql-editor:focus {
+    border-color: #065084 !important;
+    box-shadow: 0 0 0 3px rgba(6, 80, 132, 0.1) !important;
+}
+
+.comment-box .btn-comment {
+    background: #065084 !important;
+    border-color: #065084 !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   PHASE 4 — REPORTS & DASHBOARD
+═══════════════════════════════════════════════════ */
+
+/* ── Report page filter bar ───────────────────────  */
+#page-query-report .page-form {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    padding: 10px 16px !important;
+    gap: 12px !important;
+}
+
+#page-query-report .page-form .form-group label {
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    color: #9ca3af !important;
+}
+
+#page-query-report .page-form .form-control,
+#page-query-report .page-form input,
+#page-query-report .page-form select {
+    border-radius: 7px !important;
+    border: 1px solid #e5e7eb !important;
+    font-size: 0.845rem !important;
+    color: #374151 !important;
+}
+
+#page-query-report .page-form .form-control:focus,
+#page-query-report .page-form input:focus {
+    border-color: #065084 !important;
+    box-shadow: 0 0 0 3px rgba(6, 80, 132, 0.1) !important;
+}
+
+/* ── Report summary KPI strip ─────────────────────  */
+.report-summary {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 14px !important;
+    margin: 14px 16px !important;
+    padding: 20px 24px !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+}
+
+.report-summary .summary-item {
+    min-width: 140px !important;
+}
+
+.report-summary .summary-label {
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+    color: #9ca3af !important;
+}
+
+.report-summary .summary-value {
+    font-size: 1.55rem !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    padding-top: 6px !important;
+}
+
+.report-summary .summary-value.green { color: #16a34a !important; }
+.report-summary .summary-value.red   { color: #dc2626 !important; }
+.report-summary .summary-value.blue  { color: #065084 !important; }
+
+/* Divider between KPI items */
+.report-summary .summary-separator .summary-value {
+    background: #f3f4f6 !important;
+    border-color: #e5e7eb !important;
+    border-radius: 6px !important;
+    font-size: 0.9rem !important;
+    color: #6b7280 !important;
+}
+
+/* ── Data table (report results) ──────────────────  */
+.datatable {
+    background: #ffffff !important;
+}
+
+/* Header row */
+.datatable .dt-header .dt-row-header,
+.datatable .dt-cell--header .dt-cell__content {
+    background: #065084 !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+    color: #ffffff !important;
+}
+
+/* Data cells */
+.datatable .dt-cell {
+    color: #374151 !important;
+    font-size: 0.845rem !important;
+}
+
+/* Row hover */
+.datatable .dt-row:hover:not(.dt-row-header):not(.dt-row-filter) .dt-cell__content {
+    background: #f0f7ff !important;
+}
+
+/* Total / summary row */
+.datatable .dt-row.dt-row-totalRow .dt-cell__content {
+    background: #f0f7ff !important;
+    font-weight: 700 !important;
+    color: #065084 !important;
+    border-top: 2px solid #deeef7 !important;
+}
+
+/* Column resize handle */
+.datatable .dt-cell__resize-handle {
+    background: #e5e7eb !important;
+}
+
+/* Report footer */
+.report-footer {
+    border-top: 1px solid #f3f4f6 !important;
+    font-size: 0.78rem !important;
+    color: #9ca3af !important;
+    padding: 8px 16px !important;
+}
+
+/* ── Number card (KPI widget on Dashboard / Home) ─  */
+.number-widget-box {
+    cursor: default !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+/* Disable click-through redirect on stat cards */
+.number-widget-box .widget-body {
+    pointer-events: none !important;
+    cursor: default !important;
+}
+
+.number-widget-box:hover {
+    transform: translateY(0) !important;
+    box-shadow: 0 8px 24px rgba(6, 80, 132, 0.18) !important;
+    z-index: 10 !important;
+    position: relative !important;
+}
+
+
+.number-widget-box .widget-head .widget-title {
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    color: #9ca3af !important;
+}
+
+.number-widget-box .widget-body .number {
+    font-size: 1.75rem !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    line-height: 1.2 !important;
+}
+
+.number-widget-box .percentage-stat-area {
+    font-size: 0.78rem !important;
+    color: #6b7280 !important;
+    margin-top: 4px !important;
+}
+
+/* Green % change */
+.number-widget-box .percentage-stat-area .indicator-pill.green {
+    background: #dcfce7 !important;
+    color: #16a34a !important;
+    font-size: 0.72rem !important;
+}
+
+/* Red % change */
+.number-widget-box .percentage-stat-area .indicator-pill.red {
+    background: #fee2e2 !important;
+    color: #dc2626 !important;
+    font-size: 0.72rem !important;
+}
+
+/* ── Chart widget ─────────────────────────────────  */
+.widget.chart-widget-box,
+.chart-widget-box {
+    border-radius: 14px !important;
+    border: 1px solid #e5e7eb !important;
+    background: #ffffff !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05) !important;
+    padding: 16px 18px !important;
+}
+
+.chart-widget-box .widget-head .widget-title {
+    font-size: 0.845rem !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+}
+
+/* Frappe chart primary color → brand blue */
+.chart-widget-box .frappe-chart .bar,
+.chart-widget-box .frappe-chart path.line-graph-path {
+    fill: #065084 !important;
+    stroke: #065084 !important;
+}
+
+.chart-widget-box .frappe-chart .x-axis-label,
+.chart-widget-box .frappe-chart .y-axis-label {
+    fill: #9ca3af !important;
+    font-size: 11px !important;
+}
+
+/* ── Dashboard page layout ────────────────────────  */
+.dashboard-page .dashboard-view {
+    padding: 16px 0 !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   PHASE 5 — DIALOGS, DROPDOWNS & NOTIFICATIONS
+═══════════════════════════════════════════════════ */
+
+/* ── Modal dialog ─────────────────────────────────  */
+.modal-content {
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.14) !important;
+    overflow: hidden !important;
+}
+
+.modal-header {
+    background: #ffffff !important;
+    border-bottom: 1px solid #f3f4f6 !important;
+    padding: 18px 24px 14px !important;
+}
+
+.modal-title {
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    letter-spacing: -0.01em !important;
+}
+
+.modal-header .close,
+.modal-header .btn-modal-close {
+    color: #9ca3af !important;
+    opacity: 1 !important;
+    font-size: 1.2rem !important;
+    transition: color 0.15s ease !important;
+}
+
+.modal-header .close:hover,
+.modal-header .btn-modal-close:hover {
+    color: #374151 !important;
+}
+
+.modal-body {
+    background: #ffffff !important;
+    padding: 20px 24px !important;
+    font-size: 0.875rem !important;
+    color: #374151 !important;
+}
+
+.modal-footer {
+    background: #f9fafb !important;
+    border-top: 1px solid #f3f4f6 !important;
+    padding: 14px 24px !important;
+    gap: 8px !important;
+}
+
+/* Primary modal button */
+.modal-footer .btn-primary,
+.modal .btn-primary {
+    background: #065084 !important;
+    border-color: #065084 !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 0.845rem !important;
+    padding: 7px 18px !important;
+    box-shadow: 0 2px 6px rgba(6, 80, 132, 0.22) !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.modal-footer .btn-primary:hover,
+.modal .btn-primary:hover {
+    background: #044068 !important;
+    border-color: #044068 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(6, 80, 132, 0.28) !important;
+}
+
+/* Secondary modal button */
+.modal-footer .btn-default,
+.modal-footer .btn-secondary,
+.modal .btn-default {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    color: #374151 !important;
+    border-radius: 8px !important;
+    font-size: 0.845rem !important;
+    padding: 7px 16px !important;
+    transition: border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.modal-footer .btn-default:hover,
+.modal .btn-default:hover {
+    border-color: #065084 !important;
+    color: #065084 !important;
+}
+
+/* Danger modal button */
+.modal-footer .btn-danger,
+.modal .btn-danger {
+    background: #fee2e2 !important;
+    border-color: #fca5a5 !important;
+    color: #991b1b !important;
+    border-radius: 8px !important;
+    font-size: 0.845rem !important;
+    transition: background 0.15s ease !important;
+}
+
+.modal-footer .btn-danger:hover {
+    background: #fecaca !important;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+    background: #0f172a !important;
+}
+
+.modal-backdrop.show {
+    opacity: 0.45 !important;
+}
+
+/* ── Quick entry / New doc dialog ─────────────────  */
+.quick-entry-modal .modal-dialog {
+    max-width: 520px !important;
+}
+
+/* ── Confirm / alert dialog ───────────────────────  */
+.msgprint-dialog .modal-body,
+.confirm-dialog .modal-body {
+    padding: 28px 28px 20px !important;
+    text-align: center !important;
+}
+
+.msgprint-dialog .modal-body p,
+.confirm-dialog .modal-body p {
+    font-size: 0.9rem !important;
+    color: #374151 !important;
+    line-height: 1.6 !important;
+}
+
+/* ── Dropdown menus ───────────────────────────────  */
+.dropdown-menu {
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1) !important;
+    padding: 6px !important;
+    background: #ffffff !important;
+}
+
+.dropdown-item {
+    border-radius: 8px !important;
+    font-size: 0.845rem !important;
+    color: #374151 !important;
+    padding: 8px 12px !important;
+    transition: background 0.12s ease, color 0.12s ease !important;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background: #f0f7ff !important;
+    color: #065084 !important;
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+    background: #deeef7 !important;
+    color: #065084 !important;
+    font-weight: 600 !important;
+}
+
+.dropdown-divider {
+    border-color: #f3f4f6 !important;
+    margin: 4px 6px !important;
+}
+
+/* ── Awesomplete (link field autocomplete) ────────  */
+.awesomplete > ul {
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1) !important;
+    padding: 6px !important;
+    background: #ffffff !important;
+    margin-top: 4px !important;
+}
+
+.awesomplete > ul > li {
+    border-radius: 8px !important;
+    font-size: 0.845rem !important;
+    color: #374151 !important;
+    padding: 8px 12px !important;
+}
+
+.awesomplete > ul > li:hover,
+.awesomplete > ul > li[aria-selected="true"] {
+    background: #f0f7ff !important;
+    color: #065084 !important;
+}
+
+.awesomplete mark {
+    background: transparent !important;
+    color: #065084 !important;
+    font-weight: 700 !important;
+}
+
+/* ── Toast / desk alerts ──────────────────────────  */
+#alert-container {
+    right: 24px !important;
+    bottom: 24px !important;
+}
+
+.desk-alert {
+    border-radius: 12px !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12) !important;
+    overflow: hidden !important;
+    border-left: 4px solid transparent !important;
+}
+
+/* Success */
+.desk-alert.green {
+    background: #f0fdf4 !important;
+    border-left-color: #16a34a !important;
+}
+
+.desk-alert.green .alert-message {
+    color: #166534 !important;
+}
+
+/* Error */
+.desk-alert.red {
+    background: #fef2f2 !important;
+    border-left-color: #dc2626 !important;
+}
+
+.desk-alert.red .alert-message {
+    color: #991b1b !important;
+}
+
+/* Warning */
+.desk-alert.yellow,
+.desk-alert.orange {
+    background: #fffbeb !important;
+    border-left-color: #ca8a04 !important;
+}
+
+.desk-alert.yellow .alert-message,
+.desk-alert.orange .alert-message {
+    color: #92400e !important;
+}
+
+/* Info */
+.desk-alert.blue {
+    background: #eff6ff !important;
+    border-left-color: #065084 !important;
+}
+
+.desk-alert.blue .alert-message {
+    color: #1e3a5f !important;
+}
+
+.desk-alert .alert-message {
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+}
+
+.desk-alert .alert-subtitle {
+    font-size: 0.8rem !important;
+    opacity: 0.8 !important;
+}
+
+/* Alert action buttons (e.g. "View") */
+.desk-alert .next-action {
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    color: #065084 !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+    transition: background 0.12s ease !important;
+}
+
+.desk-alert .next-action:hover {
+    background: rgba(6, 80, 132, 0.06) !important;
+    color: #044068 !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   PHASE 6 — PRINT FORMAT
+   Styles both the in-browser preview and @media print
+═══════════════════════════════════════════════════ */
+
+/* ── Print preview outer shell ────────────────────  */
+.print-preview-wrapper {
+    background: #e5e7eb !important;
+    padding: 48px 0 !important;
+}
+
+.print-preview {
+    max-width: 8.3in !important;
+    margin: auto !important;
+    background: #ffffff !important;
+    border-radius: 4px !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ── Print toolbar (Print / Download / Email) ─────  */
+.print-toolbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    padding: 10px 18px !important;
+}
+
+.print-toolbar .btn-primary {
+    background: #065084 !important;
+    border-color: #065084 !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 0.845rem !important;
+    padding: 6px 16px !important;
+    box-shadow: 0 2px 6px rgba(6, 80, 132, 0.22) !important;
+}
+
+.print-toolbar .btn-default,
+.print-toolbar .btn-secondary {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    color: #374151 !important;
+    border-radius: 8px !important;
+    font-size: 0.845rem !important;
+    padding: 6px 14px !important;
+}
+
+.print-toolbar .btn-default:hover {
+    border-color: #065084 !important;
+    color: #065084 !important;
+}
+
+/* Print settings sidebar */
+.layout-side-section.print-preview-sidebar {
+    padding-right: 16px !important;
+}
+
+.layout-side-section.print-preview-sidebar .sidebar-label {
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    color: #9ca3af !important;
+}
+
+/* ── Print format document content ────────────────  */
+.print-format {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important;
+    font-size: 11pt !important;
+    color: #111827 !important;
+    padding: 0.65in 0.75in !important;
+    line-height: 1.5 !important;
+}
+
+/* Field labels inside print */
+.print-format label,
+.print-format .label {
+    font-size: 8pt !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    color: #9ca3af !important;
+    margin-bottom: 2px !important;
+    display: block !important;
+}
+
+/* Field values */
+.print-format .value,
+.print-format .field-value {
+    font-size: 10.5pt !important;
+    color: #111827 !important;
+    font-weight: 500 !important;
+}
+
+/* Document title / heading */
+.print-format h1,
+.print-format h2,
+.print-format .print-heading {
+    font-size: 16pt !important;
+    font-weight: 700 !important;
+    color: #065084 !important;
+    margin-bottom: 4px !important;
+    letter-spacing: -0.01em !important;
+}
+
+.print-format h3,
+.print-format h4 {
+    font-size: 11pt !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+}
+
+/* Section breaks */
+.print-format .section-break {
+    padding: 6px 0 !important;
+}
+
+.print-format hr {
+    border-color: #e5e7eb !important;
+    margin: 10px 0 !important;
+}
+
+/* ── Items table inside print ─────────────────────  */
+.print-format table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 12px 0 !important;
+    font-size: 10pt !important;
+}
+
+.print-format table thead th {
+    background: #065084 !important;
+    color: #ffffff !important;
+    font-size: 8.5pt !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    padding: 8px 10px !important;
+    border: none !important;
+}
+
+.print-format table thead th:first-child {
+    border-radius: 6px 0 0 0 !important;
+}
+
+.print-format table thead th:last-child {
+    border-radius: 0 6px 0 0 !important;
+}
+
+.print-format table tbody tr td {
+    padding: 7px 10px !important;
+    border-bottom: 1px solid #f3f4f6 !important;
+    color: #374151 !important;
+    vertical-align: top !important;
+}
+
+.print-format table tbody tr:last-child td {
+    border-bottom: 2px solid #e5e7eb !important;
+}
+
+/* Alternate row shading */
+.print-format table tbody tr:nth-child(even) td {
+    background: #f9fafb !important;
+}
+
+/* Totals row */
+.print-format table tfoot td,
+.print-format .total-row td {
+    font-weight: 700 !important;
+    color: #111827 !important;
+    background: #f0f7ff !important;
+    border-top: 2px solid #deeef7 !important;
+    padding: 8px 10px !important;
+}
+
+/* Grand total row */
+.print-format .grand-total td {
+    font-size: 11pt !important;
+    font-weight: 700 !important;
+    color: #065084 !important;
+    background: #deeef7 !important;
+    border-top: 2px solid #065084 !important;
+}
+
+/* ── Letter head / company header ─────────────────  */
+.print-format .letter-head {
+    border-bottom: 2px solid #065084 !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 20px !important;
+}
+
+.print-format .letter-head img {
+    max-height: 60px !important;
+    width: auto !important;
+}
+
+/* Cancelled watermark */
+[document-status="cancelled"] h4 {
+    color: #dc2626 !important;
+    font-size: 14pt !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    border: 2px solid #dc2626 !important;
+    display: inline-block !important;
+    padding: 4px 16px !important;
+    border-radius: 4px !important;
+    opacity: 0.65 !important;
+}
+
+/* Page number */
+.print-format .page-number {
+    font-size: 8pt !important;
+    color: #9ca3af !important;
+}
+
+/* ── @media print — actual paper output ──────────  */
+@media print {
+    .print-format {
+        font-size: 10pt !important;
+        color: #000000 !important;
+        padding: 0 !important;
+    }
+
+    .print-format table thead th {
+        background: #065084 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .print-format table tbody tr:nth-child(even) td {
+        background: #f9fafb !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .print-format .grand-total td {
+        background: #deeef7 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .print-toolbar,
+    .layout-side-section.print-preview-sidebar,
+    .page-head,
+    .navbar {
+        display: none !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════
+   GLOBAL TABLE STYLES
+   Covers every surface where tables appear:
+   Bootstrap .table, form grids, datatable, dialogs,
+   modals, version history, timeline tables, etc.
+═══════════════════════════════════════════════════ */
+
+/* ── Generic Bootstrap .table (everywhere) ────────  */
+.table {
+    color: #374151 !important;
+    border-color: #e5e7eb !important;
+}
+
+.table thead th,
+.table > thead > tr > th {
+    background: #f9fafb !important;
+    color: #9ca3af !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+    border-bottom: 2px solid #e5e7eb !important;
+    padding: 9px 12px !important;
+    white-space: nowrap !important;
+}
+
+.table tbody tr > td,
+.table > tbody > tr > td {
+    font-size: 0.845rem !important;
+    color: #374151 !important;
+    border-color: #f3f4f6 !important;
+    padding: 9px 12px !important;
+    vertical-align: middle !important;
+}
+
+.table tbody tr:hover,
+.table > tbody > tr:hover {
+    background: #f0f7ff !important;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* Striped variant */
+.table-striped tbody tr:nth-child(odd) {
+    background: #f9fafb !important;
+}
+
+.table-striped tbody tr:nth-child(odd):hover,
+.table-striped tbody tr:nth-child(even):hover {
+    background: #f0f7ff !important;
+}
+
+/* Bordered variant */
+.table-bordered th,
+.table-bordered td {
+    border-color: #e5e7eb !important;
+}
+
+/* ── Tables inside modals / dialogs ───────────────  */
+.modal-body .table thead th {
+    background: #f9fafb !important;
+}
+
+.modal-body .table tbody tr:hover {
+    background: #f0f7ff !important;
+}
+
+/* ── Version history table ────────────────────────  */
+.version-list .version-row,
+.version-timeline .timeline-row {
+    border-bottom: 1px solid #f3f4f6 !important;
+    transition: background 0.15s ease !important;
+}
+
+.version-list .version-row:hover {
+    background: #f0f7ff !important;
+}
+
+/* ── Data import table ────────────────────────────  */
+.data-import-preview table thead th {
+    background: #f9fafb !important;
+    color: #9ca3af !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+}
+
+.data-import-preview table tbody tr:hover {
+    background: #f0f7ff !important;
+}
+
+/* ── Datatable — all dt-row variants ─────────────  */
+
+/* Header cells — override any earlier rule that set gray */
+.datatable .dt-header .dt-cell,
+.datatable .dt-cell--header {
+    background: #065084 !important;
+}
+
+.datatable .dt-cell--header .dt-cell__content {
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+    color: #ffffff !important;
+    background: #065084 !important;
+}
+
+/* Every data row */
+.datatable .dt-row:not(.dt-row-header):not(.dt-row-filter) .dt-cell__content {
+    transition: background 0.12s ease !important;
+}
+
+.datatable .dt-row:not(.dt-row-header):not(.dt-row-filter):hover .dt-cell__content {
+    background: #f0f7ff !important;
+}
+
+/* Total / footer row */
+.datatable .dt-row.dt-row-totalRow .dt-cell__content,
+.datatable .dt-row.dt-row-footer .dt-cell__content {
+    background: #f0f7ff !important;
+    font-weight: 700 !important;
+    color: #065084 !important;
+}
+
+/* ── List row (re-affirm with extra specificity) ──  */
+.frappe-list .list-row:hover:not(.list-row-head),
+.result .list-row-container .list-row:hover:not(.list-row-head) {
+    background: #f0f7ff !important;
+}
+
+/* ── Form grid (re-affirm all depths) ────────────  */
+/* data-row inside grid-row (the actual content div) */
+.form-grid .grid-body .grid-row .data-row,
+.form-grid .grid-body .rows .grid-row .data-row {
+    background: inherit !important;
+}
+
+/* Alternating rows in child table */
+.form-grid .grid-body .rows .grid-row:nth-child(even) .data-row,
+.form-grid .grid-body .grid-row:nth-child(even) .data-row {
+    background: #fafafa !important;
+}
+
+/* even-row hover removed — keep stripe only */
+
+/* ── Tree view (Company, Accounts, Cost Centre, Territory, Sales Person) */
+
+/* Container card for the tree page */
+.tree-container,
+.layout-main-section .tree {
+    background: #ffffff !important;
+    border-radius: 14px !important;
+    border: 1px solid #e5e7eb !important;
+    padding: 8px !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Each tree node row */
+.tree-node {
+    border-radius: 8px !important;
+    transition: background 0.15s ease !important;
+}
+
+.tree-node:hover,
+.tree-node.hover-active {
+    background: #f0f7ff !important;
+}
+
+/* Tree link (the clickable label) */
+.tree-link {
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    color: #374151 !important;
+    padding: 6px 10px !important;
+    border-radius: 8px !important;
+    transition: color 0.15s ease !important;
+}
+
+.tree-link:hover {
+    color: #065084 !important;
+}
+
+.tree-link.active {
+    color: #065084 !important;
+    font-weight: 700 !important;
+}
+
+/* Parent node label (bold group names) */
+.tree-children .tree-link {
+    font-size: 0.855rem !important;
+    font-weight: 400 !important;
+    color: #374151 !important;
+}
+
+.tree-children .tree-link:hover {
+    color: #065084 !important;
+}
+
+/* Node icons */
+.tree-link .node-parent,
+.tree-link .node-leaf {
+    color: #b0d4ea !important;
+    transition: color 0.15s ease !important;
+}
+
+.tree-link:hover .node-parent,
+.tree-link:hover .node-leaf,
+.tree-node.hover-active .node-parent,
+.tree-node.hover-active .node-leaf {
+    color: #065084 !important;
+}
+
+/* Balance area (Chart of Accounts amounts) */
+.balance-area {
+    font-size: 0.845rem !important;
+    color: #374151 !important;
+}
+
+.tree-link.active ~ .balance-area {
+    color: #065084 !important;
+    font-weight: 700 !important;
+}
+
+/* Tree toolbar buttons (Add Child, Edit, Delete) */
+.tree-node-toolbar .btn {
+    border-radius: 6px !important;
+    font-size: 0.78rem !important;
+    border: 1px solid #e5e7eb !important;
+    background: #ffffff !important;
+    color: #374151 !important;
+    transition: border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.tree-node-toolbar .btn:hover {
+    border-color: #065084 !important;
+    color: #065084 !important;
+}
+
+/* Tree page action buttons */
+#page-Tree .page-actions .btn-primary,
+.tree-container ~ .page-actions .btn-primary {
+    background: #065084 !important;
+    border-color: #065084 !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+
+/* ── Scrollbar ────────────────────────────────────  */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #b0d4ea; }
+
+
+/* ═══════════════════════════════════════════════════
+   PHASE 2 — LIST VIEW
+   Applies to every list page (Items, Orders, etc.)
+═══════════════════════════════════════════════════ */
+
+/* ── Page header bar ──────────────────────────────  */
+.page-head {
+    background: #f4f5f8 !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    padding: 0 4px !important;
+}
+
+/* Page title */
+.page-title .title-text {
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* Breadcrumb */
+.breadcrumb-container .breadcrumb {
+    font-size: 0.78rem !important;
+    color: #9ca3af !important;
+    margin-bottom: 0 !important;
+}
+
+.breadcrumb-container .breadcrumb-item a {
+    color: #065084 !important;
+    text-decoration: none !important;
+}
+
+.breadcrumb-container .breadcrumb-item.active {
+    color: #374151 !important;
+    font-weight: 600 !important;
+}
+
+/* ── Page action buttons ──────────────────────────  */
+.page-actions .btn-primary {
+    background: #065084 !important;
+    border-color: #065084 !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 0.845rem !important;
+    padding: 6px 14px !important;
+    box-shadow: 0 2px 6px rgba(6, 80, 132, 0.25) !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.page-actions .btn-primary:hover {
+    background: #044068 !important;
+    border-color: #044068 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(6, 80, 132, 0.3) !important;
+}
+
+.page-actions .btn-default,
+.page-actions .btn-secondary {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    color: #374151 !important;
+    border-radius: 8px !important;
+    font-size: 0.845rem !important;
+    padding: 6px 12px !important;
+    transition: border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.page-actions .btn-default:hover,
+.page-actions .btn-secondary:hover {
+    border-color: #065084 !important;
+    color: #065084 !important;
+}
+
+/* ── Filter bar ───────────────────────────────────  */
+.page-form {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    padding: 8px 14px !important;
+}
+
+.page-form .form-group label {
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    color: #9ca3af !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+}
+
+.page-form .form-control,
+.page-form input,
+.page-form select {
+    border-radius: 7px !important;
+    border: 1px solid #e5e7eb !important;
+    font-size: 0.845rem !important;
+    color: #374151 !important;
+}
+
+.page-form .form-control:focus,
+.page-form input:focus {
+    border-color: #065084 !important;
+    box-shadow: 0 0 0 3px rgba(6, 80, 132, 0.1) !important;
+}
+
+/* ── List card container ──────────────────────────  */
+.layout-main-section.frappe-card {
+    border-radius: 14px !important;
+    border: 1px solid #e5e7eb !important;
+    background: #ffffff !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05) !important;
+    overflow: hidden !important;
+}
+
+/* ── Column header row ────────────────────────────  */
+.list-row-head {
+    background: #065084 !important;
+    border-bottom: 2px solid #043d65 !important;
+    border-radius: 0 !important;
+    height: 36px !important;
+}
+
+.list-row-head .list-row-col,
+.list-row-head .list-subject,
+.list-row-head .list-row-col span,
+.list-row-head .list-row-col a,
+.list-row-head .list-subject span,
+.list-row-head .list-count {
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+    color: #ffffff !important;
+}
+
+/* When rows are selected Frappe hides column labels and shows
+   .checkbox-actions with "N items selected" text — keep it white */
+.list-row-head .checkbox-actions,
+.list-row-head .checkbox-actions span,
+.list-row-head .checkbox-actions a,
+.list-row-head .list-header-meta {
+    color: #ffffff !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+}
+
+/* ── Data rows ────────────────────────────────────  */
+.list-row-container {
+    padding: 0 !important;
+}
+
+.list-row {
+    padding: 12px 16px !important;
+    height: auto !important;
+    min-height: 44px !important;
+    transition: background 0.15s ease !important;
+    border-radius: 0 !important;
+}
+
+.list-row:hover:not(.list-row-head) {
+    background: #f0f7ff !important;
+}
+
+.list-row-border {
+    border-bottom: 1px solid #f3f4f6 !important;
+    margin: 0 !important;
+}
+
+/* Primary link in row (document name) */
+.list-subject a {
+    color: #111827 !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    text-decoration: none !important;
+    transition: color 0.15s ease !important;
+}
+
+.list-subject a:hover {
+    color: #065084 !important;
+}
+
+/* Secondary column values */
+.list-row-col a,
+.list-row-col span {
+    font-size: 0.845rem !important;
+    color: #6b7280 !important;
+}
+
+/* Timestamp */
+.list-row-activity .frappe-timestamp {
+    font-size: 0.75rem !important;
+    color: #9ca3af !important;
+}
+
+/* ── Checkboxes ───────────────────────────────────  */
+/* Row checkboxes (on white background) — brand blue */
+input.list-row-checkbox {
+    accent-color: #065084 !important;
+    width: 15px !important;
+    height: 15px !important;
+    border-radius: 4px !important;
+}
+
+/* Header checkboxes (on blue background) — white so they're visible */
+input.list-check-all,
+.grid-heading-row input.grid-row-check,
+.grid-heading-row .row-check input[type="checkbox"] {
+    accent-color: #ffffff !important;
+    width: 15px !important;
+    height: 15px !important;
+    border-radius: 4px !important;
+    outline: 1.5px solid rgba(255, 255, 255, 0.7) !important;
+    outline-offset: 1px !important;
+}
+
+/* ── Pagination ───────────────────────────────────  */
+.list-paging-area {
+    border-top: 1px solid #f3f4f6 !important;
+    padding: 10px 16px !important;
+    background: #ffffff !important;
+}
+
+.list-paging-area .btn-paging {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    color: #374151 !important;
+    border-radius: 7px !important;
+    font-size: 0.82rem !important;
+    transition: border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.list-paging-area .btn-paging:hover,
+.list-paging-area .btn-paging.btn-info {
+    border-color: #065084 !important;
+    color: #065084 !important;
+    background: #f0f7ff !important;
+}
+
+/* Count text "Showing 20 of 134" */
+.list-paging-area .text-muted {
+    font-size: 0.8rem !important;
+    color: #9ca3af !important;
+}
+
+/* ── WMS custom paginator ─────────────────────────  */
+.wms-paging-area {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+/* Page-size buttons [5][20][100][500] */
+.wms-sz-group .btn-wms-sz {
+    min-width: 38px !important;
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    border: 1px solid #e5e7eb !important;
+    color: #374151 !important;
+    background: #ffffff !important;
+    border-radius: 6px !important;
+    transition: all 0.15s ease !important;
+}
+
+.wms-sz-group .btn-wms-sz.btn-info {
+    background: #065084 !important;
+    border-color: #065084 !important;
+    color: #ffffff !important;
+}
+
+.wms-sz-group .btn-wms-sz:hover:not(.btn-info) {
+    border-color: #065084 !important;
+    color: #065084 !important;
+    background: #f0f7ff !important;
+}
+
+/* All button */
+.btn-wms-all {
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    border: 1px solid #e5e7eb !important;
+    color: #374151 !important;
+    background: #ffffff !important;
+    border-radius: 6px !important;
+    margin-left: 6px !important;
+    transition: all 0.15s ease !important;
+}
+
+.btn-wms-all.btn-info {
+    background: #065084 !important;
+    border-color: #065084 !important;
+    color: #ffffff !important;
+}
+
+.btn-wms-all:hover:not(.btn-info) {
+    border-color: #065084 !important;
+    color: #065084 !important;
+    background: #f0f7ff !important;
+}
+
+/* Prev / Next arrows */
+.btn-wms-prev,
+.btn-wms-next {
+    min-width: 34px !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    border: 1px solid #e5e7eb !important;
+    color: #374151 !important;
+    background: #ffffff !important;
+    border-radius: 6px !important;
+    transition: all 0.15s ease !important;
+    line-height: 1 !important;
+}
+
+.btn-wms-prev:hover:not(:disabled),
+.btn-wms-next:hover:not(:disabled) {
+    border-color: #065084 !important;
+    color: #065084 !important;
+    background: #f0f7ff !important;
+}
+
+.btn-wms-prev:disabled,
+.btn-wms-next:disabled {
+    opacity: 0.35 !important;
+    cursor: not-allowed !important;
+}
+
+/* Page indicator */
+.wms-pg-info {
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+    color: #6b7280 !important;
+    white-space: nowrap !important;
+    min-width: 80px !important;
+    text-align: center !important;
+}
+
+.wms-page-nav {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+/* ── Status / indicator pills ─────────────────────  */
+
+/* Generic pill base */
+.indicator-pill,
+.indicator-pill-right {
+    font-size: 0.72rem !important;
+    font-weight: 600 !important;
+    padding: 3px 10px !important;
+    border-radius: 20px !important;
+    letter-spacing: 0.02em !important;
+}
+
+/* Green — Submitted / Active / Paid */
+.indicator-pill.green,
+.indicator-pill-right.green {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+}
+.indicator-pill.green::before { background: #16a34a !important; }
+
+/* Blue — Draft / In Process */
+.indicator-pill.blue,
+.indicator-pill-right.blue {
+    background: #dbeafe !important;
+    color: #1d4ed8 !important;
+}
+.indicator-pill.blue::before { background: #2563eb !important; }
+
+/* Light-blue — To Bill / To Deliver */
+.indicator-pill.light-blue,
+.indicator-pill-right.light-blue {
+    background: #deeef7 !important;
+    color: #065084 !important;
+}
+.indicator-pill.light-blue::before { background: #065084 !important; }
+
+/* Orange — On Hold / Pending */
+.indicator-pill.orange,
+.indicator-pill-right.orange {
+    background: #ffedd5 !important;
+    color: #9a3412 !important;
+}
+.indicator-pill.orange::before { background: #ea580c !important; }
+
+/* Yellow — Open */
+.indicator-pill.yellow,
+.indicator-pill-right.yellow {
+    background: #fef9c3 !important;
+    color: #854d0e !important;
+}
+.indicator-pill.yellow::before { background: #ca8a04 !important; }
+
+/* Red — Cancelled / Overdue */
+.indicator-pill.red,
+.indicator-pill-right.red {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+}
+.indicator-pill.red::before { background: #dc2626 !important; }
+
+/* Gray — Closed / Expired */
+.indicator-pill.gray,
+.indicator-pill.grey,
+.indicator-pill-right.gray,
+.indicator-pill-right.grey {
+    background: #f3f4f6 !important;
+    color: #4b5563 !important;
+}
+.indicator-pill.gray::before,
+.indicator-pill.grey::before { background: #9ca3af !important; }
+
+/* Purple — Custom */
+.indicator-pill.purple,
+.indicator-pill-right.purple {
+    background: #ede9fe !important;
+    color: #5b21b6 !important;
+}
+.indicator-pill.purple::before { background: #7c3aed !important; }
+
+/* ── List toolbar (bulk actions) ──────────────────  */
+.list-header-subject .checkbox-actions .btn,
+.list-toolbar .btn {
+    border-radius: 7px !important;
+    font-size: 0.82rem !important;
+    border: 1px solid #e5e7eb !important;
+    background: #ffffff !important;
+    color: #374151 !important;
+    transition: border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.list-header-subject .checkbox-actions .btn:hover,
+.list-toolbar .btn:hover {
+    border-color: #065084 !important;
+    color: #065084 !important;
+}
+
+/* ── No results empty state ───────────────────────  */
+.no-result {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 60px 20px !important;
+}
+
+.no-result .msg-box {
+    text-align: center !important;
+}
+
+.no-result .text-muted {
+    color: #9ca3af !important;
+    font-size: 0.9rem !important;
+}
+
+.no-result .btn-primary {
+    background: #065084 !important;
+    border-color: #065084 !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    margin-top: 12px !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   DARK MODE — [data-theme="dark"] overrides
+   Frappe sets this attribute on <html> when the user
+   picks Dark in Settings → Theme.
+   Every !important light-mode colour below is reset
+   to the appropriate dark-mode equivalent.
+═══════════════════════════════════════════════════ */
+
+/* ── Page background ──────────────────────────────── */
+[data-theme="dark"] body {
+    background-color: var(--bg-color) !important;
+}
+
+/* ── Setup wizard ─────────────────────────────────── */
+[data-theme="dark"] body:has(.slides-wrapper) {
+    background: var(--bg-color) !important;
+}
+
+[data-theme="dark"] .slides-wrapper {
+    background: var(--card-bg) !important;
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .slides-wrapper h1.slide-title {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .slides-wrapper .control-label {
+    color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .slides-wrapper input.form-control,
+[data-theme="dark"] .slides-wrapper select.form-control {
+    background: var(--control-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-primary) !important;
+}
+
+/* ── Sidebar — dark card ──────────────────────────── */
+[data-theme="dark"] .desk-sidebar {
+    background: #1a2535 !important;
+    border-color: #2d3f55 !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="dark"] .standard-sidebar-label {
+    color: #7ab3d4 !important;
+}
+
+[data-theme="dark"] .standard-sidebar-item {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .standard-sidebar-item .sidebar-item-label {
+    color: #c9d8e8 !important;
+}
+
+[data-theme="dark"] .standard-sidebar-item:hover {
+    background: rgba(6, 80, 132, 0.25) !important;
+    color: #7ab3d4 !important;
+}
+
+[data-theme="dark"] .standard-sidebar-item:hover .sidebar-item-label {
+    color: #7ab3d4 !important;
+}
+
+[data-theme="dark"] .standard-sidebar-item:hover .sidebar-item-icon svg {
+    stroke: #7ab3d4 !important;
+    color: #7ab3d4 !important;
+}
+
+/* Selected state stays blue pill — same in dark */
+[data-theme="dark"] .standard-sidebar-item.selected {
+    background: #065084 !important;
+    box-shadow: 0 2px 8px rgba(6, 80, 132, 0.5) !important;
+}
+
+/* ── Breadcrumbs (inline) ─────────────────────────── */
+[data-theme="dark"] #wms-bc-inline .wms-bc-home {
+    color: #6b7f96 !important;
+}
+
+[data-theme="dark"] #wms-bc-inline .wms-bc-home:hover { color: #7ab3d4 !important; }
+
+[data-theme="dark"] #wms-bc-inline .wms-bc-sep { color: #3d5166 !important; }
+
+[data-theme="dark"] #wms-bc-inline .wms-bc-item a { color: #6b7f96 !important; }
+
+[data-theme="dark"] #wms-bc-inline .wms-bc-item a:hover { color: #7ab3d4 !important; }
+
+[data-theme="dark"] #wms-bc-inline .wms-bc-item:last-child a {
+    color: #c9d8e8 !important;
+}
+
+/* ── Page head ────────────────────────────────────── */
+[data-theme="dark"] .page-head {
+    background: var(--bg-color) !important;
+    border-bottom-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .page-title .title-text {
+    color: var(--text-color) !important;
+}
+
+/* ── Workspace canvas ─────────────────────────────── */
+[data-theme="dark"] [data-page-route="Workspaces"] .layout-main-section {
+    background: transparent !important;
+}
+
+/* ── Shortcut widget ──────────────────────────────── */
+[data-theme="dark"] .shortcut-widget-box {
+    background: var(--card-bg) !important;
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .shortcut-widget-box .widget-title {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .shortcut-widget-box:hover {
+    border-color: #065084 !important;
+}
+
+[data-theme="dark"] .shortcut-widget-box .indicator-pill {
+    background: rgba(6, 80, 132, 0.35) !important;
+    color: #7ab3d4 !important;
+}
+
+/* ── Links widget ─────────────────────────────────── */
+[data-theme="dark"] .links-widget-box {
+    background: var(--card-bg) !important;
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .links-widget-box .widget-head .widget-label .widget-title {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .links-widget-box .link-item {
+    color: #c9d8e8 !important;
+}
+
+[data-theme="dark"] .links-widget-box .link-item:hover {
+    background: rgba(6, 80, 132, 0.25) !important;
+    color: #7ab3d4 !important;
+}
+
+/* ── Number card widget ───────────────────────────── */
+[data-theme="dark"] .number-widget-box {
+    background: var(--card-bg) !important;
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .number-widget-box .widget-head .widget-title {
+    color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .number-widget-box .widget-body .number {
+    color: var(--text-color) !important;
+}
+
+/* ── Chart widget ─────────────────────────────────── */
+[data-theme="dark"] .chart-widget-box {
+    background: var(--card-bg) !important;
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .chart-widget-box .widget-head .widget-title {
+    color: var(--text-color) !important;
+}
+
+/* ── Widget group title ───────────────────────────── */
+[data-theme="dark"] .widget-group-title { color: #6b7f96 !important; }
+
+/* ── Form card ────────────────────────────────────── */
+[data-theme="dark"] .std-form-layout > .form-layout > .form-page {
+    background: var(--card-bg) !important;
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .form-section .section-head { color: #6b7f96 !important; }
+
+[data-theme="dark"] .form-section.card-section {
+    border-bottom-color: var(--border-primary) !important;
+}
+
+/* ── Field labels ─────────────────────────────────── */
+[data-theme="dark"] .control-label {
+    color: #6b7f96 !important;
+}
+
+[data-theme="dark"] .grid-heading-row {
+    background: #043d65 !important;
+    border-bottom-color: #032d4a !important;
+}
+
+[data-theme="dark"] .grid-heading-row .col,
+[data-theme="dark"] .grid-heading-row .col .static-area,
+[data-theme="dark"] .grid-heading-row .col span {
+    color: #b8d9f0 !important;
+}
+
+/* ── Input fields ─────────────────────────────────── */
+[data-theme="dark"] .frappe-control input:not([type="checkbox"]):not([type="radio"]),
+[data-theme="dark"] .frappe-control select,
+[data-theme="dark"] .frappe-control .form-control {
+    background: var(--control-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .frappe-control .form-control[readonly],
+[data-theme="dark"] .frappe-control .form-control:disabled {
+    background: var(--subtle-fg) !important;
+    color: var(--text-muted) !important;
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .frappe-control .like-disabled-input {
+    background: var(--subtle-fg) !important;
+    color: var(--text-muted) !important;
+    border-color: var(--border-primary) !important;
+}
+
+/* ── Form tabs ────────────────────────────────────── */
+[data-theme="dark"] .form-tabs-list {
+    background: var(--card-bg) !important;
+    border-bottom-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .form-tabs .nav-item .nav-link {
+    color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .form-tabs .nav-item .nav-link.active {
+    color: #7ab3d4 !important;
+    border-bottom-color: #7ab3d4 !important;
+}
+
+/* ── Child table (items grid) ─────────────────────── */
+[data-theme="dark"] .form-grid {
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .form-grid .grid-heading-row {
+    background: #043d65 !important;
+    border-bottom-color: #032d4a !important;
+}
+
+[data-theme="dark"] .form-grid .grid-heading-row .col,
+[data-theme="dark"] .form-grid .grid-heading-row .col .static-area,
+[data-theme="dark"] .form-grid .grid-heading-row .col span { color: #b8d9f0 !important; }
+
+[data-theme="dark"] .form-grid .grid-body .rows .grid-row,
+[data-theme="dark"] .form-grid .grid-body .grid-row,
+[data-theme="dark"] .form-grid .grid-row {
+    border-bottom-color: var(--border-primary) !important;
+}
+
+/* dark-mode grid hover removed */
+
+[data-theme="dark"] .form-grid .grid-row .col { color: #c9d8e8 !important; }
+
+[data-theme="dark"] .form-grid .grid-body .rows .grid-row:nth-child(even) .data-row,
+[data-theme="dark"] .form-grid .grid-body .grid-row:nth-child(even) .data-row {
+    background: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* ── Buttons — secondary ──────────────────────────── */
+[data-theme="dark"] .page-actions .btn-default,
+[data-theme="dark"] .page-actions .btn-secondary,
+[data-theme="dark"] .form-inner-toolbar .btn-default {
+    background: var(--btn-default-bg) !important;
+    border-color: var(--border-primary) !important;
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .page-actions .btn-default:hover,
+[data-theme="dark"] .form-inner-toolbar .btn-default:hover {
+    border-color: #7ab3d4 !important;
+    color: #7ab3d4 !important;
+}
+
+/* ── Form sidebar (right panel) ───────────────────── */
+[data-theme="dark"] .layout-side-section .sidebar-label { color: #6b7f96 !important; }
+
+[data-theme="dark"] .document-link-badge .count,
+[data-theme="dark"] .report-link-badge .count {
+    background: rgba(6, 80, 132, 0.3) !important;
+    color: #7ab3d4 !important;
+}
+
+[data-theme="dark"] .form-links .form-link-title { color: #c9d8e8 !important; }
+
+/* ── Timeline ─────────────────────────────────────── */
+[data-theme="dark"] .timeline-item {
+    border-left-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .timeline-item .timeline-content {
+    background: var(--subtle-fg) !important;
+    border-color: var(--border-primary) !important;
+    color: #c9d8e8 !important;
+}
+
+[data-theme="dark"] .timeline-item .timeline-badge {
+    background: #2d3f55 !important;
+    border-color: var(--bg-color) !important;
+}
+
+[data-theme="dark"] .timeline-item.comment-activity .timeline-content {
+    background: rgba(6, 80, 132, 0.15) !important;
+    border-color: rgba(6, 80, 132, 0.35) !important;
+}
+
+/* ── Comment box ──────────────────────────────────── */
+[data-theme="dark"] .comment-box .ql-editor {
+    border-color: var(--border-primary) !important;
+    background: var(--control-bg) !important;
+    color: var(--text-color) !important;
+}
+
+/* ── Modal ────────────────────────────────────────── */
+[data-theme="dark"] .modal-content {
+    background: var(--modal-bg) !important;
+}
+
+[data-theme="dark"] .modal-header {
+    background: var(--modal-bg) !important;
+    border-bottom-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .modal-title { color: var(--text-color) !important; }
+
+[data-theme="dark"] .modal-body {
+    background: var(--modal-bg) !important;
+    color: #c9d8e8 !important;
+}
+
+[data-theme="dark"] .modal-footer {
+    background: var(--subtle-fg) !important;
+    border-top-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .modal-footer .btn-default,
+[data-theme="dark"] .modal-footer .btn-secondary,
+[data-theme="dark"] .modal .btn-default {
+    background: var(--btn-default-bg) !important;
+    border-color: var(--border-primary) !important;
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .modal-footer .btn-default:hover,
+[data-theme="dark"] .modal .btn-default:hover {
+    border-color: #7ab3d4 !important;
+    color: #7ab3d4 !important;
+}
+
+[data-theme="dark"] .msgprint-dialog .modal-body p,
+[data-theme="dark"] .confirm-dialog .modal-body p {
+    color: #c9d8e8 !important;
+}
+
+/* ── Dropdown menus ───────────────────────────────── */
+[data-theme="dark"] .dropdown-menu {
+    background: var(--card-bg) !important;
+    border-color: var(--border-primary) !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="dark"] .dropdown-item { color: #c9d8e8 !important; }
+
+[data-theme="dark"] .dropdown-item:hover,
+[data-theme="dark"] .dropdown-item:focus {
+    background: rgba(6, 80, 132, 0.25) !important;
+    color: #7ab3d4 !important;
+}
+
+[data-theme="dark"] .dropdown-item.active,
+[data-theme="dark"] .dropdown-item:active {
+    background: rgba(6, 80, 132, 0.35) !important;
+    color: #7ab3d4 !important;
+}
+
+[data-theme="dark"] .dropdown-divider { border-color: var(--border-primary) !important; }
+
+/* ── Awesomplete ──────────────────────────────────── */
+[data-theme="dark"] .awesomplete > ul {
+    background: var(--card-bg) !important;
+    border-color: var(--border-primary) !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="dark"] .awesomplete > ul > li { color: #c9d8e8 !important; }
+
+[data-theme="dark"] .awesomplete > ul > li:hover,
+[data-theme="dark"] .awesomplete > ul > li[aria-selected="true"] {
+    background: rgba(6, 80, 132, 0.25) !important;
+    color: #7ab3d4 !important;
+}
+
+/* ── List view ────────────────────────────────────── */
+[data-theme="dark"] .page-form {
+    background: var(--card-bg) !important;
+    border-bottom-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .page-form .form-group label { color: #6b7f96 !important; }
+
+[data-theme="dark"] .page-form .form-control,
+[data-theme="dark"] .page-form input,
+[data-theme="dark"] .page-form select {
+    background: var(--control-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .layout-main-section.frappe-card {
+    background: var(--card-bg) !important;
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .list-row-head {
+    background: #043d65 !important;
+    border-bottom-color: #032d4a !important;
+}
+
+[data-theme="dark"] .list-row-head .list-row-col,
+[data-theme="dark"] .list-row-head .list-subject,
+[data-theme="dark"] .list-row-head .list-row-col span,
+[data-theme="dark"] .list-row-head .list-row-col a,
+[data-theme="dark"] .list-row-head .list-subject span,
+[data-theme="dark"] .list-row-head .list-count { color: #b8d9f0 !important; }
+
+[data-theme="dark"] .list-row-head .checkbox-actions,
+[data-theme="dark"] .list-row-head .checkbox-actions span,
+[data-theme="dark"] .list-row-head .checkbox-actions a,
+[data-theme="dark"] .list-row-head .list-header-meta { color: #b8d9f0 !important; }
+
+[data-theme="dark"] .list-row:hover:not(.list-row-head) {
+    background: rgba(6, 80, 132, 0.18) !important;
+}
+
+[data-theme="dark"] .list-row-border {
+    border-bottom-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .list-subject a { color: var(--text-color) !important; }
+[data-theme="dark"] .list-subject a:hover { color: #7ab3d4 !important; }
+
+[data-theme="dark"] .list-row-col a,
+[data-theme="dark"] .list-row-col span { color: var(--text-muted) !important; }
+
+[data-theme="dark"] .list-paging-area {
+    background: var(--card-bg) !important;
+    border-top-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .list-paging-area .btn-paging {
+    background: var(--btn-default-bg) !important;
+    border-color: var(--border-primary) !important;
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .list-paging-area .btn-paging:hover,
+[data-theme="dark"] .list-paging-area .btn-paging.btn-info {
+    border-color: #7ab3d4 !important;
+    color: #7ab3d4 !important;
+    background: rgba(6, 80, 132, 0.18) !important;
+}
+
+/* ── WMS paginator — dark mode ────────────────────── */
+[data-theme="dark"] .wms-sz-group .btn-wms-sz,
+[data-theme="dark"] .btn-wms-all,
+[data-theme="dark"] .btn-wms-prev,
+[data-theme="dark"] .btn-wms-next {
+    background: var(--btn-default-bg) !important;
+    border-color: var(--border-primary) !important;
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .wms-sz-group .btn-wms-sz.btn-info,
+[data-theme="dark"] .btn-wms-all.btn-info {
+    background: #065084 !important;
+    border-color: #065084 !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .wms-sz-group .btn-wms-sz:hover:not(.btn-info),
+[data-theme="dark"] .btn-wms-all:hover:not(.btn-info),
+[data-theme="dark"] .btn-wms-prev:hover:not(:disabled),
+[data-theme="dark"] .btn-wms-next:hover:not(:disabled) {
+    border-color: #7ab3d4 !important;
+    color: #7ab3d4 !important;
+    background: rgba(6, 80, 132, 0.18) !important;
+}
+
+[data-theme="dark"] .wms-pg-info {
+    color: #6b7f96 !important;
+}
+
+/* ── Report page ──────────────────────────────────── */
+[data-theme="dark"] #page-query-report .page-form {
+    background: var(--card-bg) !important;
+    border-bottom-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] #page-query-report .page-form .form-group label {
+    color: #6b7f96 !important;
+}
+
+[data-theme="dark"] #page-query-report .page-form .form-control,
+[data-theme="dark"] #page-query-report .page-form input,
+[data-theme="dark"] #page-query-report .page-form select {
+    background: var(--control-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .report-summary {
+    background: var(--card-bg) !important;
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .report-summary .summary-label { color: #6b7f96 !important; }
+[data-theme="dark"] .report-summary .summary-value { color: var(--text-color) !important; }
+
+/* ── Datatable ────────────────────────────────────── */
+[data-theme="dark"] .datatable { background: var(--card-bg) !important; }
+
+[data-theme="dark"] .datatable .dt-header .dt-row-header,
+[data-theme="dark"] .datatable .dt-cell--header .dt-cell__content {
+    background: #043d65 !important;
+    color: #b8d9f0 !important;
+}
+
+[data-theme="dark"] .datatable .dt-cell { color: #c9d8e8 !important; }
+
+[data-theme="dark"] .datatable .dt-row:not(.dt-row-header):not(.dt-row-filter):hover .dt-cell__content {
+    background: rgba(6, 80, 132, 0.2) !important;
+}
+
+[data-theme="dark"] .datatable .dt-row.dt-row-totalRow .dt-cell__content,
+[data-theme="dark"] .datatable .dt-row.dt-row-footer .dt-cell__content {
+    background: rgba(6, 80, 132, 0.2) !important;
+    color: #7ab3d4 !important;
+}
+
+[data-theme="dark"] .datatable .dt-cell--header {
+    background: #043d65 !important;
+}
+
+[data-theme="dark"] .datatable .dt-cell__resize-handle {
+    background: var(--border-primary) !important;
+}
+
+/* ── Tree view ────────────────────────────────────── */
+[data-theme="dark"] .tree-container,
+[data-theme="dark"] .layout-main-section .tree {
+    background: var(--card-bg) !important;
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .tree-node:hover,
+[data-theme="dark"] .tree-node.hover-active {
+    background: rgba(6, 80, 132, 0.2) !important;
+}
+
+[data-theme="dark"] .tree-link { color: #c9d8e8 !important; }
+[data-theme="dark"] .tree-link:hover { color: #7ab3d4 !important; }
+[data-theme="dark"] .tree-link.active { color: #7ab3d4 !important; }
+[data-theme="dark"] .tree-children .tree-link { color: #c9d8e8 !important; }
+[data-theme="dark"] .balance-area { color: #c9d8e8 !important; }
+
+[data-theme="dark"] .tree-node-toolbar .btn {
+    background: var(--btn-default-bg) !important;
+    border-color: var(--border-primary) !important;
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .tree-node-toolbar .btn:hover {
+    border-color: #7ab3d4 !important;
+    color: #7ab3d4 !important;
+}
+
+/* ── Bootstrap .table ─────────────────────────────── */
+[data-theme="dark"] .table { color: #c9d8e8 !important; border-color: var(--border-primary) !important; }
+
+[data-theme="dark"] .table thead th,
+[data-theme="dark"] .table > thead > tr > th {
+    background: var(--subtle-fg) !important;
+    color: #6b7f96 !important;
+    border-bottom-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .table tbody tr > td,
+[data-theme="dark"] .table > tbody > tr > td {
+    color: #c9d8e8 !important;
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .table tbody tr:hover,
+[data-theme="dark"] .table > tbody > tr:hover {
+    background: rgba(6, 80, 132, 0.18) !important;
+}
+
+[data-theme="dark"] .table-striped tbody tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.02) !important;
+}
+
+[data-theme="dark"] .modal-body .table thead th {
+    background: var(--subtle-fg) !important;
+}
+
+/* ── Toast alerts ─────────────────────────────────── */
+[data-theme="dark"] .desk-alert.green {
+    background: #052e16 !important;
+    border-left-color: #16a34a !important;
+}
+[data-theme="dark"] .desk-alert.green .alert-message { color: #86efac !important; }
+
+[data-theme="dark"] .desk-alert.red {
+    background: #2d0a0a !important;
+    border-left-color: #dc2626 !important;
+}
+[data-theme="dark"] .desk-alert.red .alert-message { color: #fca5a5 !important; }
+
+[data-theme="dark"] .desk-alert.yellow,
+[data-theme="dark"] .desk-alert.orange {
+    background: #292105 !important;
+    border-left-color: #ca8a04 !important;
+}
+[data-theme="dark"] .desk-alert.yellow .alert-message,
+[data-theme="dark"] .desk-alert.orange .alert-message { color: #fde047 !important; }
+
+[data-theme="dark"] .desk-alert.blue {
+    background: #0c1f30 !important;
+    border-left-color: #065084 !important;
+}
+[data-theme="dark"] .desk-alert.blue .alert-message { color: #7ab3d4 !important; }
+
+/* ── Print preview — keep white even in dark mode ── */
+[data-theme="dark"] .print-preview-wrapper { background: #2d2d2d !important; }
+[data-theme="dark"] .print-preview { background: #ffffff !important; }
+[data-theme="dark"] .print-format { color: #111827 !important; }
+[data-theme="dark"] .print-toolbar {
+    background: var(--card-bg) !important;
+    border-bottom-color: var(--border-primary) !important;
+}
+
+/* ── Scrollbar (dark tint) ────────────────────────── */
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #3d5166; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #4d6580; }

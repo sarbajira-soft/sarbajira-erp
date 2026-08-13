@@ -14,6 +14,7 @@
   "is_group",
   "parent_warehouse",
   "is_rejected_warehouse",
+  "warehouse_type",
   "column_break_4",
   "account",
   "company",
@@ -32,7 +33,6 @@
   "state",
   "pin",
   "transit_section",
-  "warehouse_type",
   "column_break_qajx",
   "default_in_transit_warehouse",
   "tree_details",
@@ -60,8 +60,14 @@
    "default": "0",
    "fieldname": "is_group",
    "fieldtype": "Check",
-   "in_list_view": 1,
    "label": "Is Group Warehouse"
+  },
+  {
+   "bold": 1,
+   "fieldname": "warehouse_type",
+   "fieldtype": "Link",
+   "label": "Warehouse Type",
+   "options": "Warehouse Type"
   },
   {
    "fieldname": "company",
@@ -222,13 +228,6 @@
    "label": "Old Parent",
    "options": "Warehouse",
    "read_only": 1
-  },
-  {
-   "depends_on": "eval:(!doc.is_group);",
-   "fieldname": "warehouse_type",
-   "fieldtype": "Link",
-   "label": "Warehouse Type",
-   "options": "Warehouse Type"
   },
   {
    "fieldname": "column_break_3",

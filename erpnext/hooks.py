@@ -3,17 +3,17 @@ app_title = "Sarbajira WMS"
 app_publisher = "Sarbajira"
 app_description = """Warehouse Management System"""
 app_icon = "fa fa-warehouse"
-app_color = "#1a70b8"
+app_color = "#065084"
 app_email = "hello@frappe.io"
 app_license = "GNU General Public License (v3)"
 source_link = "https://github.com/frappe/erpnext"
-app_logo_url = "/assets/erpnext/images/sarbajira-logo.png"
+app_logo_url = "/assets/erpnext/images/sarbajira-logo.jpg"
 
 
 add_to_apps_screen = [
 	{
 		"name": "erpnext",
-		"logo": "/assets/erpnext/images/sarbajira-logo.png",
+		"logo": "/assets/erpnext/images/sarbajira-logo.jpg",
 		"title": "Sarbajira WMS",
 		"route": "/app/home",
 		"has_permission": "erpnext.check_app_permission",
@@ -22,10 +22,10 @@ add_to_apps_screen = [
 
 develop_version = "15.x.x-develop"
 
-app_include_js = "erpnext.bundle.js"
-app_include_css = "erpnext.bundle.css"
+app_include_js = ["erpnext.bundle.js", "/assets/erpnext/js/wms_onboarding.js"]
+app_include_css = ["erpnext.bundle.css", "/assets/erpnext/css/wms_theme.css"]
 web_include_js = "erpnext-web.bundle.js"
-web_include_css = "erpnext-web.bundle.css"
+web_include_css = ["erpnext-web.bundle.css", "/assets/erpnext/css/wms_login.css"]
 email_css = "email_erpnext.bundle.css"
 
 doctype_js = {
@@ -109,8 +109,8 @@ calendars = ["Task", "Work Order", "Sales Order", "Holiday List", "ToDo"]
 website_generators = ["BOM", "Sales Partner"]
 
 website_context = {
-	"favicon": "/assets/erpnext/images/erpnext-favicon.svg",
-	"splash_image": "/assets/erpnext/images/erpnext-logo.svg",
+	"favicon": "/assets/erpnext/images/sarbajira-logo-transparent.png",
+	"splash_image": "/assets/erpnext/images/sarbajira-logo-transparent.png",
 }
 
 # nosemgrep
@@ -474,15 +474,10 @@ scheduler_events = {
 	],
 }
 
-email_brand_image = "assets/erpnext/images/sarbajira-logo.png"
+email_brand_image = "assets/erpnext/images/sarbajira-logo.jpg"
 
 default_mail_footer = """
-	<span>
-		Sent via
-		<a class="text-muted" href="https://frappe.io/erpnext?source=via_email_footer" target="_blank">
-			ERPNext
-		</a>
-	</span>
+	<span style="color: #888; font-size: 12px;">Sent via Sarbajira WMS</span>
 """
 
 get_translated_dict = {("doctype", "Global Defaults"): "frappe.geo.country_info.get_translated_dict"}

@@ -1,0 +1,231 @@
+/* =====================================================
+   SARBAJIRA WMS — Login Page Theme (Light)
+   Brand blue: #065084
+   Follows docs/WMS_UI_DESIGN_GUIDE.md
+===================================================== */
+
+/* ── HIDE NAVBAR ON LOGIN PAGE ───────────────────── */
+body[data-path="login"] nav.navbar {
+    display: none !important;
+}
+
+/* ── PAGE BACKGROUND ─────────────────────────────── */
+body {
+    background: #ffffff !important;
+    min-height: 100vh !important;
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+}
+
+.web-footer,
+footer.web-footer {
+    display: none !important;
+}
+
+/* ── ONLY .for-login gets full-height centering ─── */
+/* DO NOT set display on other sections — Frappe controls their show/hide via JS */
+.for-login {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 100vh !important;
+    padding: 32px 16px !important;
+    box-sizing: border-box !important;
+}
+
+/* When Frappe JS shows other sections, apply same centering */
+.for-forgot:not([style*="display: none"]),
+.for-signup:not([style*="display: none"]),
+.for-email-login:not([style*="display: none"]),
+.for-login-with-email-link:not([style*="display: none"]) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 100vh !important;
+    padding: 32px 16px !important;
+    box-sizing: border-box !important;
+}
+
+/* ── LOGO + TITLE ────────────────────────────────── */
+.page-card-head {
+    padding: 0 0 16px 0 !important;
+    text-align: center !important;
+    max-width: 440px !important;
+    width: 100% !important;
+}
+
+.page-card-head img.app-logo,
+.page-card-head img {
+    max-height: 90px !important;
+    width: auto !important;
+    display: block !important;
+    margin: 0 auto !important;
+    object-fit: contain !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+.page-card-head h4 {
+    color: #021d31 !important;
+    font-weight: 700 !important;
+    font-size: 1.2rem !important;
+    margin-top: 14px !important;
+    margin-bottom: 0 !important;
+    letter-spacing: 0.01em !important;
+    /* Hide whatever app_name the server renders */
+    font-size: 0 !important;
+}
+
+/* Inject "Sarbajira WMS" regardless of what app_name is in DB */
+.page-card-head h4::after {
+    content: 'Sarbajira WMS' !important;
+    font-size: 1.2rem !important;
+    color: #021d31 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em !important;
+    display: block !important;
+}
+
+/* ── CARD ─────────────────────────────────────────── */
+.login-content.page-card,
+.page-card {
+    max-width: 440px !important;
+    width: 100% !important;
+    padding: 36px 40px !important;
+    background: #ffffff !important;
+    border-radius: 18px !important;
+    border: 1px solid #dde8f0 !important;
+    box-shadow: 0 8px 40px rgba(6, 80, 132, 0.1) !important;
+    box-sizing: border-box !important;
+}
+
+.login-content.page-card form,
+.page-card form {
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+/* ── INPUTS ──────────────────────────────────────── */
+.page-card-body input[type="text"],
+.page-card-body input[type="email"],
+.page-card-body input[type="password"] {
+    border-radius: 8px !important;
+    border: 1.5px solid #e5e7eb !important;
+    background: #f8fafc !important;
+    padding: 10px 14px 10px 38px !important;
+    font-size: 0.88rem !important;
+    color: #111827 !important;
+    height: auto !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.page-card-body input[type="text"]:focus,
+.page-card-body input[type="email"]:focus,
+.page-card-body input[type="password"]:focus {
+    border-color: #065084 !important;
+    box-shadow: 0 0 0 3px rgba(6, 80, 132, 0.1) !important;
+    background: #ffffff !important;
+    outline: none !important;
+}
+
+/* Center icons vertically in input wrappers */
+.email-field .field-icon,
+.password-field .field-icon,
+.field-icon {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    left: 11px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.field-icon svg,
+.field-icon use {
+    stroke: #9ca3af !important;
+}
+
+/* Center "Show/Hide" toggle vertically */
+.toggle-password {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    right: 11px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* ── FORGOT PASSWORD LINK ────────────────────────── */
+.forgot-password-message a {
+    color: #065084 !important;
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+}
+
+.forgot-password-message a:hover {
+    text-decoration: underline !important;
+    color: #044068 !important;
+}
+
+/* ── BUTTONS ─────────────────────────────────────── */
+.page-card-actions .btn-login,
+.page-card-actions .btn-forgot,
+.page-card-actions .btn-login-with-email-link,
+.btn-primary.btn-login {
+    background: #065084 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    padding: 10px 16px !important;
+    color: #ffffff !important;
+    width: 100% !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease !important;
+    letter-spacing: 0.01em !important;
+}
+
+.page-card-actions .btn-login:hover,
+.page-card-actions .btn-forgot:hover,
+.btn-primary.btn-login:hover {
+    background: #044068 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 20px rgba(6, 80, 132, 0.25) !important;
+    color: #ffffff !important;
+}
+
+/* ── SIGN UP / BACK LINKS ────────────────────────── */
+.sign-up-message {
+    color: #374151 !important;
+    font-size: 0.85rem !important;
+    margin-top: 1.25rem !important;
+}
+
+.sign-up-message a,
+.page-card-actions .sign-up-message a,
+.page-card-actions p.text-center a {
+    color: #065084 !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    border-bottom: none !important;
+}
+
+.sign-up-message a:hover {
+    text-decoration: underline !important;
+    color: #044068 !important;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+@media (max-width: 480px) {
+    .login-content.page-card,
+    .page-card {
+        padding: 28px 20px !important;
+        border-radius: 14px !important;
+    }
+
+    .page-card-head img.app-logo,
+    .page-card-head img {
+        max-height: 70px !important;
+    }
+}
